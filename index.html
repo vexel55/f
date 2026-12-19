@@ -1,810 +1,846 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vexel | متجر المواقع والسكريبتات والتطبيقات</title>
-    <!-- تحميل خط Cairo للعربية وخط Plus Jakarta Sans لكلمة Vexel وأيقونات Font Awesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vexel — تحت الصيانة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Vaxal Color Tokens & Strict Viewport Lock
+       ========================================================================= */
+    :root {
+      --void: #120B17;
+      --plum: #1E1525;
+      --violet: #3A2652;
+      --violet-edge: #4E3570;
+      --cream: #F3EAD3;
+      --amber: #E07A47;
+      --amber-deep: #B5582B;
+    }
 
-    <!-- إعداد ألوان الهوية المستوحاة من شعار Vexel -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                        brand: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        vexel: {
-                            void: '#0B0810',
-                            plum: '#140E1E',
-                            surface: '#1D142C',
-                            violet: '#2A1E3F',
-                            border: '#3C2B59',
-                            cream: '#F3E8D8',
-                            creamDim: '#C9B9A6',
-                            orange: '#E87A3E',
-                            orangeHover: '#F38B50',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        /* خلفية قطرية مستوحاة من تقسيم الظل والضوء في الشعار المرفق */
-        .vexel-hero-bg {
-            background: linear-gradient(135deg, #0B0810 0%, #120C1C 48%, #1C132A 52%, #241838 100%);
-        }
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--void);
+      color: var(--cream);
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-        /* بطاقة زجاجية داكنة بألوان الشعار */
-        .vexel-card {
-            background: linear-gradient(160deg, rgba(29, 20, 44, 0.92), rgba(17, 11, 27, 0.96));
-            border: 1px solid rgba(60, 43, 89, 0.75);
-            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
+    /* =========================================================================
+       Cinematic Top-Right Solar Lighting & Starfield
+       ========================================================================= */
+    .solar-wash {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 96% 4%,
+          rgba(243, 234, 211, 0.42) 0%,
+          rgba(224, 122, 71, 0.30) 14%,
+          rgba(224, 122, 71, 0.14) 32%,
+          rgba(58, 38, 82, 0.16) 54%,
+          rgba(30, 21, 37, 0.72) 76%,
+          rgba(18, 11, 23, 0.98) 100%);
+    }
 
-        .vexel-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(232, 122, 62, 0.65);
-            box-shadow: 0 25px 60px -15px rgba(232, 122, 62, 0.16);
-        }
+    .solar-beam {
+      position: fixed;
+      top: -18vh;
+      right: -14vw;
+      width: 135vw;
+      height: 120vh;
+      z-index: 1;
+      pointer-events: none;
+      transform: rotate(-34deg);
+      transform-origin: 92% 14%;
+      background:
+        linear-gradient(180deg,
+          transparent 0%,
+          rgba(224, 122, 71, 0.06) 34%,
+          rgba(243, 234, 211, 0.18) 50%,
+          rgba(224, 122, 71, 0.07) 66%,
+          transparent 100%);
+      filter: blur(18px);
+      mix-blend-mode: screen;
+    }
 
-        /* حركة طافية ناعمة للشعار التفاعلي */
-        @keyframes vexelFloat {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-9px);
-            }
-        }
+    .solar-rig {
+      position: fixed;
+      top: -110px;
+      right: -110px;
+      width: clamp(280px, 52vw, 560px);
+      height: clamp(280px, 52vw, 560px);
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: solarBreath 7.5s ease-in-out infinite;
+    }
 
-        /* حركة نبض لطيفة لمؤشر الفأرة داخل الشعار */
-        @keyframes cursorNudge {
-            0%, 100% {
-                transform: translate(0px, 0px);
-            }
-            50% {
-                transform: translate(-5px, -6px);
-            }
-        }
+    .solar-core {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 76% 24%,
+          rgba(255, 250, 236, 0.92) 0%,
+          rgba(243, 234, 211, 0.65) 9%,
+          rgba(224, 122, 71, 0.42) 23%,
+          rgba(224, 122, 71, 0.12) 45%,
+          transparent 72%);
+      filter: blur(4px);
+    }
 
-        .animate-vexel-float {
-            animation: vexelFloat 5.5s ease-in-out infinite;
-        }
+    .solar-corona {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: coronaSpin 95s linear infinite;
+    }
 
-        .animate-cursor-nudge {
-            animation: cursorNudge 3.2s ease-in-out infinite;
-        }
+    .lens-ghost {
+      position: fixed;
+      z-index: 2;
+      border-radius: 999px;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .ghost-1 {
+      top: 19%;
+      right: 22%;
+      width: 58px;
+      height: 58px;
+      background: radial-gradient(circle, rgba(224, 122, 71, 0.34), rgba(243, 234, 211, 0.08) 65%, transparent);
+    }
+    .ghost-2 {
+      top: 33%;
+      right: 36%;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(243, 234, 211, 0.25);
+      background: radial-gradient(circle, rgba(243, 234, 211, 0.22), transparent 70%);
+    }
+    .ghost-3 {
+      top: 46%;
+      right: 51%;
+      width: 92px;
+      height: 92px;
+      background: radial-gradient(circle, rgba(224, 122, 71, 0.14), transparent 72%);
+    }
 
-        /* تدرج لوني لكلمة Vexel مستوحى من الكريمي والبرتقالي المحروق */
-        .vexel-wordmark {
-            background: linear-gradient(115deg, #F3E8D8 0%, #F3E8D8 55%, #E87A3E 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 8px 24px rgba(232, 122, 62, 0.18));
-        }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(to right, rgba(78, 53, 112, 0.38) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(78, 53, 112, 0.38) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at 65% 35%, #000 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse at 65% 35%, #000 35%, transparent 92%);
+    }
 
-        /* تنعيم شريط التمرير */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0810;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2A1E3F;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #E87A3E;
-        }
-    </style>
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       HUD Brackets
+       ========================================================================= */
+    .hud-corner {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      z-index: 4;
+      pointer-events: none;
+      border-color: rgba(243, 234, 211, 0.26);
+      border-style: solid;
+    }
+    .hud-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .hud-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .hud-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .hud-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+    /* =========================================================================
+       Main Layout (Strictly 100dvh, Zero Scroll)
+       ========================================================================= */
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+      justify-items: center;
+      padding: clamp(8px, 1.8vh, 22px) clamp(12px, 3vw, 32px);
+      gap: clamp(6px, 1.4vh, 16px);
+    }
+
+    /* Top Brand Badge: Vaxal */
+    .vaxal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 24px;
+      background: linear-gradient(135deg, rgba(58, 38, 82, 0.9), rgba(30, 21, 37, 0.96));
+      border: 1px solid rgba(224, 122, 71, 0.62);
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      box-shadow: 0 0 26px rgba(224, 122, 71, 0.22), inset 0 0 12px rgba(243, 234, 211, 0.08);
+    }
+
+    .vaxal-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--amber);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--amber);
+      animation: diamondPulse 2.4s ease-in-out infinite;
+    }
+
+    .vaxal-wordmark {
+      font-family: 'Orbitron', 'Cairo', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      letter-spacing: 0.14em;
+      color: var(--cream);
+      direction: ltr;
+      text-shadow: 0 0 14px rgba(224, 122, 71, 0.5);
+    }
+
+    /* Center Stage */
+    .stage {
+      width: 100%;
+      max-width: 980px;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(10px, 2vh, 22px);
+    }
+
+    /* Center Hero Logo */
+    .hero-logo-wrap {
+      position: relative;
+      width: clamp(168px, 38vw, 256px);
+      height: clamp(126px, 28.5vw, 192px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 18px rgba(224, 122, 71, 0.16));
+      animation: heroFloat 4.4s ease-in-out infinite;
+    }
+
+    .scan-line {
+      animation: scanSweep 3.4s ease-in-out infinite;
+    }
+
+    /* =========================================================================
+       2x2 Sequential Orange-Conduit Circuit
+       ========================================================================= */
+    .circuit-wrap {
+      position: relative;
+      width: min(88vw, 316px);
+      aspect-ratio: 1.18 / 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: clamp(22px, 5vw, 42px);
+      align-items: center;
+      justify-items: center;
+      padding: 6px;
+    }
+
+    /* SVG Conduit Pipes Overlay ('الخراطيم') */
+    .conduit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .pipe-base {
+      fill: none;
+      stroke: #3A2652;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pipe-inner {
+      fill: none;
+      stroke: #120B17;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pipe-fill {
+      fill: none;
+      stroke: var(--amber);
+      stroke-width: 5.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      filter: drop-shadow(0 0 7px rgba(224, 122, 71, 0.85));
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .pipe-fill.filling {
+      stroke-dashoffset: 0;
+    }
+
+    .pipe-fill.drained {
+      stroke-dashoffset: 220;
+      opacity: 0.2;
+    }
+
+    /* Emblem Card */
+    .emblem-card {
+      position: relative;
+      z-index: 2;
+      width: clamp(92px, 23vw, 118px);
+      height: clamp(92px, 23vw, 118px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, rgba(58, 38, 82, 0.88) 0%, rgba(18, 11, 23, 0.96) 100%);
+      border: 1.5px solid var(--violet-edge);
+      clip-path: polygon(16% 0%, 84% 0%, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0% 84%, 0% 16%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(224, 122, 71, 0.08);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    /* Orange Energy Surge when Conduit Reaches Card */
+    .emblem-card.charged {
+      transform: translateY(-3px) scale(1.05);
+      border-color: var(--cream);
+      background: linear-gradient(155deg, rgba(224, 122, 71, 0.42) 0%, rgba(58, 38, 82, 0.95) 55%, rgba(18, 11, 23, 0.98) 100%);
+      box-shadow:
+        0 0 26px rgba(224, 122, 71, 0.65),
+        inset 0 0 20px rgba(243, 234, 211, 0.35);
+    }
+
+    .emblem-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(224, 122, 71, 0.45), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .emblem-card.charged::after {
+      opacity: 1;
+    }
+
+    .emblem-card svg {
+      position: relative;
+      z-index: 2;
+      width: 74%;
+      height: 74%;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Distinct Per-Card Idle Animations */
+    .bot-antenna-ping {
+      transform-origin: 50px 18px;
+      animation: botPing 2.2s ease-out infinite;
+    }
+    .bot-eyes {
+      transform-origin: 50px 50px;
+      animation: botBlink 4.6s ease-in-out infinite;
+    }
+    .bot-ears {
+      transform-origin: 50px 53px;
+      animation: botEarTilt 3.4s ease-in-out infinite;
+    }
+
+    .fortnite-shield {
+      transform-origin: 50px 50px;
+      animation: fnBreathe 3.2s ease-in-out infinite;
+    }
+    .fortnite-glint {
+      animation: fnGlint 3.2s ease-in-out infinite;
+    }
+
+    .mc-cube {
+      transform-origin: 50px 50px;
+      animation: mcBob 3.6s ease-in-out infinite;
+    }
+    .mc-orbit {
+      transform-origin: 50px 50px;
+      animation: spinOrbit 9.5s linear infinite;
+    }
+
+    .rbx-frame {
+      transform-origin: 50px 50px;
+      animation: rbxRock 4s ease-in-out infinite;
+    }
+    .rbx-core {
+      transform-origin: 45px 45px;
+      animation: rbxPulse 2.1s ease-in-out infinite;
+    }
+
+    /* Single Status Title */
+    .status-title {
+      font-weight: 900;
+      font-size: clamp(1.45rem, 3.6vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--cream);
+      text-shadow: 0 2px 0 var(--violet), 0 0 22px rgba(224, 122, 71, 0.34);
+    }
+
+    .status-title::after {
+      content: '';
+      display: block;
+      width: 68%;
+      height: 2.5px;
+      margin: 6px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--amber), var(--cream), var(--amber), transparent);
+    }
+
+    /* Minimal Footer */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: rgba(243, 234, 211, 0.84);
+    }
+
+    .discord-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(58, 38, 82, 0.85);
+      border: 1px solid rgba(243, 234, 211, 0.28);
+      color: var(--cream);
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .discord-btn:hover {
+      transform: translateY(-2px);
+      background: var(--amber);
+      color: var(--void);
+    }
+
+    /* Desktop Side-by-Side Enhancement while keeping 2x2 Circuit intact */
+    @media (min-width: 860px) {
+      .stage {
+        grid-template-columns: minmax(260px, 1.15fr) minmax(340px, 1fr);
+        grid-template-rows: 1fr auto;
+        gap: 18px 44px;
+      }
+
+      .hero-logo-wrap {
+        width: clamp(230px, 24vw, 304px);
+        height: clamp(172px, 18vw, 228px);
+      }
+
+      .circuit-wrap {
+        width: 344px;
+        gap: 44px;
+      }
+
+      .emblem-card {
+        width: 124px;
+        height: 124px;
+      }
+
+      .status-title {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* =========================================================================
+       Keyframes
+       ========================================================================= */
+    @keyframes solarBreath {
+      0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.92; }
+      50%      { transform: scale(1.05) translate3d(-8px, 6px, 0); opacity: 1; }
+    }
+    @keyframes coronaSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes diamondPulse {
+      0%, 100% { transform: rotate(45deg) scale(1); opacity: 1; }
+      50%      { transform: rotate(45deg) scale(1.4); opacity: 0.65; }
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+    @keyframes scanSweep {
+      0%   { transform: translateY(72px); opacity: 0.14; }
+      50%  { opacity: 0.85; }
+      100% { transform: translateY(186px); opacity: 0.14; }
+    }
+    @keyframes botPing {
+      0%   { transform: scale(0.6); opacity: 0.95; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes botBlink {
+      0%, 43%, 47%, 100% { transform: scaleY(1); }
+      45% { transform: scaleY(0.12); }
+    }
+    @keyframes botEarTilt {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-2.5deg); }
+    }
+    @keyframes fnBreathe {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+    @keyframes fnGlint {
+      0%, 60%, 100% { opacity: 0; transform: translateX(-18px); }
+      78% { opacity: 0.95; transform: translateX(18px); }
+    }
+    @keyframes mcBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
+    }
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes rbxRock {
+      0%, 100% { transform: rotate(13deg); }
+      50%      { transform: rotate(18deg); }
+    }
+    @keyframes rbxPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.18); }
+    }
+  </style>
 </head>
+<body>
+  <!-- Cinematic Top-Right Solar Lighting Layers -->
+  <div class="solar-wash" aria-hidden="true"></div>
+  <div class="solar-beam" aria-hidden="true"></div>
+  <div class="solar-rig" aria-hidden="true">
+    <div class="solar-core"></div>
+    <svg class="solar-corona" viewBox="0 0 400 400" width="400" height="400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="304" cy="96" r="46" stroke="#F3EAD3" stroke-width="1.4" stroke-dasharray="8 8" opacity="0.65" />
+      <circle cx="304" cy="96" r="82" stroke="#E07A47" stroke-width="1.2" stroke-dasharray="4 12" opacity="0.48" />
+      <g stroke="#F3EAD3" stroke-linecap="round" opacity="0.42">
+        <line x1="304" y1="96" x2="62"  y2="14"  stroke-width="1.8" />
+        <line x1="304" y1="96" x2="112" y2="178" stroke-width="1.4" />
+        <line x1="304" y1="96" x2="188" y2="296" stroke-width="1.6" />
+        <line x1="304" y1="96" x2="292" y2="352" stroke-width="1.2" />
+        <line x1="304" y1="96" x2="386" y2="262" stroke-width="1.3" />
+      </g>
+    </svg>
+  </div>
+  <div class="lens-ghost ghost-1" aria-hidden="true"></div>
+  <div class="lens-ghost ghost-2" aria-hidden="true"></div>
+  <div class="lens-ghost ghost-3" aria-hidden="true"></div>
 
-<body class="bg-vexel-void text-vexel-cream antialiased selection:bg-vexel-orange selection:text-vexel-void">
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
 
-    <!-- ==================== 1. الهيدر العلوي ==================== -->
-    <header class="sticky top-0 z-40 backdrop-blur-xl bg-vexel-void/85 border-b border-vexel-violet/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <!-- شعار Vexel التفاعلي المصغر + الاسم -->
-            <a href="#hero" class="flex items-center gap-3 group" aria-label="العودة إلى الرئيسية">
-                <div class="w-11 h-11 rounded-xl bg-vexel-surface border border-vexel-border flex items-center justify-center p-1.5 group-hover:border-vexel-orange transition-colors">
-                    <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" aria-hidden="true">
-                        <rect x="12" y="18" width="96" height="74" rx="14" fill="#140E1E" stroke="#F3E8D8" stroke-width="5" />
-                        <line x1="12" y1="38" x2="108" y2="38" stroke="#F3E8D8" stroke-width="4" />
-                        <circle cx="27" cy="28" r="3.5" fill="#F3E8D8" />
-                        <circle cx="39" cy="28" r="3.5" fill="#F3E8D8" />
-                        <circle cx="51" cy="28" r="3.5" fill="#F3E8D8" />
-                        <path d="M46 55 L34 65 L46 75" fill="none" stroke="#F3E8D8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <line x1="65" y1="52" x2="55" y2="78" stroke="#E87A3E" stroke-width="5" stroke-linecap="round" />
-                        <path d="M74 55 L86 65 L74 75" fill="none" stroke="#F3E8D8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <polygon points="78,74 106,94 94,97 98,110 88,113 84,100 74,106" fill="#F3E8D8" stroke="#2A1E3F" stroke-width="4" stroke-linejoin="round" />
-                    </svg>
-                </div>
-                <div class="flex flex-col leading-none">
-                    <span class="font-brand text-xl font-extrabold tracking-tight vexel-wordmark" dir="ltr">Vexel</span>
-                    <span class="text-[11px] text-vexel-creamDim font-semibold mt-1">مواقع • سكريبتات • تطبيقات</span>
-                </div>
-            </a>
+  <!-- HUD Brackets -->
+  <div class="hud-corner hud-tl" aria-hidden="true"></div>
+  <div class="hud-corner hud-tr" aria-hidden="true"></div>
+  <div class="hud-corner hud-bl" aria-hidden="true"></div>
+  <div class="hud-corner hud-br" aria-hidden="true"></div>
 
-            <!-- روابط التنقل -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-vexel-creamDim">
-                <a href="#hero" class="hover:text-vexel-orange transition-colors">الرئيسية</a>
-                <a href="#package" class="hover:text-vexel-orange transition-colors">الباقة (32 ر.س)</a>
-                <a href="#tech" class="hover:text-vexel-orange transition-colors">التقنيات</a>
-                <a href="#discord" class="hover:text-vexel-orange transition-colors">الديسكورد</a>
-            </nav>
-
-            <!-- زر انضم للديسكورد + زر قائمة الجوال -->
-            <div class="flex items-center gap-2.5">
-                <a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="px-4 sm:px-5 py-2.5 rounded-xl bg-vexel-orange hover:bg-vexel-orangeHover text-vexel-void font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-vexel-orange/20 active:scale-95 flex items-center gap-2">
-                    <i class="fa-brands fa-discord text-base"></i>
-                    <span>انضم للديسكورد</span>
-                </a>
-                <button id="mobileMenuBtn" type="button" aria-label="فتح قائمة التنقل" class="md:hidden p-2.5 rounded-xl bg-vexel-surface border border-vexel-violet text-vexel-cream hover:border-vexel-orange transition-colors">
-                    <i class="fa-solid fa-bars text-base"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- قائمة الجوال المنسدلة -->
-        <div id="mobileMenu" class="hidden md:hidden bg-vexel-plum border-b border-vexel-violet px-6 py-4 space-y-3 text-sm font-bold">
-            <a href="#hero" class="block py-1.5 text-vexel-cream hover:text-vexel-orange">الرئيسية</a>
-            <a href="#package" class="block py-1.5 text-vexel-creamDim hover:text-vexel-orange">الباقة الشاملة (32 ريال)</a>
-            <a href="#tech" class="block py-1.5 text-vexel-creamDim hover:text-vexel-orange">التقنيات وآلية العمل</a>
-            <a href="#discord" class="block py-1.5 text-vexel-orange">سيرفر الديسكورد</a>
-        </div>
+  <div class="page-shell">
+    <!-- Top Brand Badge -->
+    <header>
+      <div class="vaxal-badge">
+        <span class="vaxal-diamond" aria-hidden="true"></span>
+        <span class="vaxal-wordmark">Vexel</span>
+        <span class="vaxal-diamond" aria-hidden="true"></span>
+      </div>
     </header>
 
-    <!-- ==================== 2. الواجهة الرئيسية (Hero) ==================== -->
-    <section id="hero" class="vexel-hero-bg relative overflow-hidden pt-12 pb-24 px-4 sm:px-6 lg:px-8 border-b border-vexel-violet/60">
-        <!-- توهجات لونية خفيفة في الخلفية -->
-        <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-vexel-orange/10 blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-vexel-violet/45 blur-3xl"></div>
+    <!-- Center Stage -->
+    <main class="stage">
+      <!-- Extruded Geometric Code Window Logo -->
+      <div class="hero-logo-wrap">
+        <svg class="hero-logo-svg" viewBox="0 0 320 240" width="320" height="240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vexel Logo">
+          <defs>
+            <clipPath id="heroScreenClip">
+              <rect x="46" y="72" width="208" height="114" rx="5" />
+            </clipPath>
+          </defs>
+          <rect x="34" y="34" width="256" height="178" rx="20" fill="#1E1525" stroke="#4E3570" stroke-width="2" />
+          <rect x="26" y="26" width="256" height="178" rx="20" fill="#3A2652" stroke="#F3EAD3" stroke-width="2.5" />
+          <circle cx="54" cy="48" r="5.5" fill="#F3EAD3" />
+          <circle cx="74" cy="48" r="5.5" fill="#E07A47" />
+          <circle cx="94" cy="48" r="5.5" fill="#F3EAD3" />
+          <rect x="40" y="66" width="220" height="126" rx="8" fill="#F3EAD3" />
+          <rect x="46" y="72" width="208" height="114" rx="5" fill="#120B17" />
+          <g clip-path="url(#heroScreenClip)">
+            <rect x="46" y="0" width="208" height="3" fill="#E07A47" class="scan-line" />
+          </g>
+          <polygon points="116,102 82,129 116,156 109,163 69,129 109,95" fill="#E07A47" />
+          <polygon points="112,102 86,129 112,156 105,156 79,129 105,102" fill="#F3EAD3" />
+          <polygon points="164,90 174,90 144,168 134,168" fill="#E07A47" />
+          <polygon points="158,90 166,90 138,168 130,168" fill="#F3EAD3" />
+          <polygon points="184,102 218,129 184,156 191,163 231,129 191,95" fill="#E07A47" />
+          <polygon points="188,102 214,129 188,156 195,156 221,129 195,102" fill="#F3EAD3" />
+          <polygon points="214,148 294,188 262,200 290,228 270,246 242,218 228,246" fill="#3A2652" stroke="#120B17" stroke-width="4" />
+          <polygon points="226,162 276,187 252,196 278,222 266,233 240,207 232,226" fill="#F3EAD3" />
+        </svg>
+      </div>
 
-        <div class="max-w-5xl mx-auto flex flex-col items-center text-center relative z-10">
-            <!-- شارة تعريفية -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-vexel-surface/90 border border-vexel-border text-vexel-creamDim text-xs font-bold mb-8">
-                <span class="w-2 h-2 rounded-full bg-vexel-orange animate-ping"></span>
-                <span>متجر متكامل لصناعة المواقع والسكريبتات والتطبيقات والمتاجر</span>
-            </div>
+      <!-- 2x2 Sequential Orange-Conduit Circuit -->
+      <div class="circuit-wrap" id="conduitCircuit">
+        <!-- Conduit Pipes ('الخراطيم'): 0 -> 1 -> 2 -> 3 -> 0 -->
+        <svg class="conduit-svg" viewBox="0 0 300 254" width="300" height="254" aria-hidden="true">
+          <!-- Pipe 0: Top-Left (Discord Bot) -> Top-Right (Fortnite) -->
+          <path class="pipe-base" d="M 98 63 L 202 63" />
+          <path class="pipe-inner" d="M 98 63 L 202 63" />
+          <path id="pipe-0" class="pipe-fill" d="M 98 63 L 202 63" />
 
-            <!-- الشعار التفاعلي المستوحى من الشعار المرفق -->
-            <div id="heroLogoStage" class="relative flex flex-col items-center select-none mb-8">
-                <div id="heroLogoTilt" class="animate-vexel-float transition-transform duration-200 ease-out will-change-transform cursor-pointer" title="حرّك المؤشر أو اضغط للتفاعل مع شعار Vexel">
-                    <svg viewBox="0 0 420 330" class="w-64 sm:w-80 md:w-96 h-auto drop-shadow-[0_24px_45px_rgba(0,0,0,0.75)]" role="img" aria-label="شعار Vexel التفاعلي">
-                        <defs>
-                            <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#171024" />
-                                <stop offset="100%" stop-color="#0E0916" />
-                            </linearGradient>
-                            <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#2D1F45" />
-                                <stop offset="100%" stop-color="#211634" />
-                            </linearGradient>
-                        </defs>
+          <!-- Pipe 1: Top-Right (Fortnite) -> Bottom-Right (Roblox) -->
+          <path class="pipe-base" d="M 237 108 L 237 146" />
+          <path class="pipe-inner" d="M 237 108 L 237 146" />
+          <path id="pipe-1" class="pipe-fill" d="M 237 108 L 237 146" />
 
-                        <!-- إطار نافذة المتصفح -->
-                        <rect x="48" y="34" width="286" height="210" rx="28" fill="#2A1E3F" stroke="#F3E8D8" stroke-width="8" />
-                        <!-- شريط العنوان العلوي -->
-                        <path d="M52 62 C52 46.5 64.5 34 80 34 L306 34 C321.5 34 334 46.5 334 62 L334 86 L52 86 Z" fill="url(#headerGrad)" />
-                        <line x1="52" y1="86" x2="334" y2="86" stroke="#F3E8D8" stroke-width="6" />
+          <!-- Pipe 2: Bottom-Right (Roblox) -> Bottom-Left (Minecraft) -->
+          <path class="pipe-base" d="M 202 191 L 98 191" />
+          <path class="pipe-inner" d="M 202 191 L 98 191" />
+          <path id="pipe-2" class="pipe-fill" d="M 202 191 L 98 191" />
 
-                        <!-- 3 نقاط في أعلى يسار النافذة -->
-                        <circle cx="88" cy="60" r="9" fill="#F3E8D8" />
-                        <circle cx="116" cy="60" r="9" fill="#F3E8D8" />
-                        <circle cx="144" cy="60" r="9" fill="#F3E8D8" />
+          <!-- Pipe 3: Bottom-Left (Minecraft) -> Top-Left (Discord Bot) -->
+          <path class="pipe-base" d="M 63 146 L 63 108" />
+          <path class="pipe-inner" d="M 63 146 L 63 108" />
+          <path id="pipe-3" class="pipe-fill" d="M 63 146 L 63 108" />
+        </svg>
 
-                        <!-- منطقة محتوى النافذة الداخلية -->
-                        <rect x="74" y="106" width="234" height="114" rx="14" fill="url(#screenGrad)" stroke="#F3E8D8" stroke-width="6" />
-
-                        <!-- قوس البرمجة الأيسر < مع عمق برتقالي -->
-                        <path id="codeBracketLeft" d="M148 134 L114 163 L148 192" fill="none" stroke="#E87A3E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(5, 4)" opacity="0.85" />
-                        <path d="M148 134 L114 163 L148 192" fill="none" stroke="#F3E8D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-
-                        <!-- خط المائل / ذات العمق البرتقالي البارز -->
-                        <line id="codeSlashDepth" x1="205" y1="126" x2="177" y2="200" stroke="#9E471B" stroke-width="12" stroke-linecap="round" transform="translate(7, 4)" />
-                        <line id="codeSlashMain" x1="205" y1="126" x2="177" y2="200" stroke="#E87A3E" stroke-width="11" stroke-linecap="round" />
-                        <line x1="208" y1="126" x2="180" y2="200" stroke="#F3E8D8" stroke-width="3" stroke-linecap="round" opacity="0.65" />
-
-                        <!-- قوس البرمجة الأيمن > مع عمق برتقالي -->
-                        <path id="codeBracketRight" d="M234 134 L268 163 L234 192" fill="none" stroke="#E87A3E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(5, 4)" opacity="0.85" />
-                        <path d="M234 134 L268 163 L234 192" fill="none" stroke="#F3E8D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-
-                        <!-- مؤشر الماوس المتحرك في الزاوية السفلية اليمنى -->
-                        <g class="animate-cursor-nudge">
-                            <polygon points="248,184 366,246 318,258 334,304 298,316 282,270 242,292" fill="#2A1E3F" stroke="#2A1E3F" stroke-width="12" stroke-linejoin="round" />
-                            <polygon points="254,193 354,244 312,255 327,298 301,307 286,264 250,283" fill="#F3E8D8" stroke="#F3E8D8" stroke-width="5" stroke-linejoin="round" />
-                        </g>
-                    </svg>
-                </div>
-
-                <!-- كلمة Vexel بحروف إنجليزية أنيقة متدرجة الألوان تحت الشعار -->
-                <h1 class="font-brand text-5xl sm:text-7xl font-extrabold tracking-tight vexel-wordmark mt-1" dir="ltr">
-                    Vexel
-                </h1>
-                <div class="w-24 h-1 rounded-full bg-gradient-to-r from-vexel-orange via-vexel-cream to-vexel-orange mt-3 opacity-85"></div>
-            </div>
-
-            <!-- تعريف متجر Vexel -->
-            <p class="max-w-2xl text-base sm:text-xl text-vexel-creamDim leading-relaxed mb-9">
-                نحوّل أفكارك إلى واقع رقمي جبار وفائق الجودة — نصمم ونبرمج <span class="text-vexel-cream font-bold">المواقع، السكريبتات، التطبيقات، والمتاجر</span> بأعلى معايير الدقة والأمان والتفاصيل البصرية المبهرة، وكل طلب يتم عبر فتح تذكرة مباشرة في سيرفر الديسكورد.
-            </p>
-
-            <!-- أزرار الواجهة الرئيسية -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-                <a href="#package" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-vexel-orange hover:bg-vexel-orangeHover text-vexel-void font-extrabold text-base transition-all shadow-xl shadow-vexel-orange/25 flex items-center justify-center gap-2.5 active:scale-95">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>اطلب مشروعك الآن • 32 ريال</span>
-                </a>
-                <a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-vexel-surface hover:bg-vexel-violet text-vexel-cream border border-vexel-border font-bold text-base transition-all flex items-center justify-center gap-2.5">
-                    <i class="fa-brands fa-discord text-vexel-orange text-lg"></i>
-                    <span>افتح تذكرة في الديسكورد</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. قسم الباقة الشاملة الموحدة (32 ريال) ==================== -->
-    <section id="package" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="text-vexel-orange font-mono text-sm font-extrabold tracking-wider" dir="ltr">// VEXEL ALL-IN-ONE PACKAGE</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-vexel-cream mt-2">الباقة الشاملة الموحدة بسعر ثابت 32 ريال</h2>
-            <p class="text-vexel-creamDim mt-3 text-base">
-                أي فكرة تحتاجها — موقع، متجر، تطبيق، أو سكريبت — بأي تفاصيل تريدها وبسعر واحد واضح ومباشر.
-            </p>
+        <!-- Card 0: Discord Bot -->
+        <div class="emblem-card" data-node="0" title="Discord Bot">
+          <svg viewBox="0 0 100 100" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="18" r="7" stroke="#E07A47" stroke-width="1.8" class="bot-antenna-ping" />
+            <line x1="50" y1="20" x2="50" y2="33" stroke="#E07A47" stroke-width="3.5" />
+            <polygon points="50,12 56,18 50,24 44,18" fill="#F3EAD3" />
+            <g class="bot-ears">
+              <polygon points="15,44 26,36 26,68 15,60" fill="#E07A47" />
+              <polygon points="85,44 74,36 74,68 85,60" fill="#B5582B" />
+            </g>
+            <rect x="25" y="33" width="50" height="40" rx="9" fill="#3A2652" stroke="#F3EAD3" stroke-width="3" />
+            <rect x="31" y="41" width="38" height="19" rx="4" fill="#120B17" />
+            <g class="bot-eyes">
+              <rect x="36" y="45" width="9" height="11" rx="2" fill="#F3EAD3" />
+              <rect x="55" y="45" width="9" height="11" rx="2" fill="#E07A47" />
+            </g>
+            <polygon points="39,65 61,65 56,70 44,70" fill="#E07A47" />
+          </svg>
         </div>
 
-        <div class="vexel-card rounded-[2rem] p-7 sm:p-11 border-2 border-vexel-orange/50 relative overflow-hidden">
-            <!-- إضاءة خلفية داخل البطاقة -->
-            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-vexel-orange/10 blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-vexel-violet/40 blur-3xl"></div>
-
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <!-- تفاصيل ومزايا الباقة -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-vexel-orange/15 border border-vexel-orange/40 text-vexel-orange text-xs font-extrabold">
-                            <i class="fa-solid fa-crown"></i>
-                            <span>أي فكرة • أي تفاصيل • سعر موحد</span>
-                        </span>
-                        <div class="flex items-baseline gap-2 bg-vexel-void/85 px-4 py-2 rounded-2xl border border-vexel-border">
-                            <span class="font-brand text-4xl font-extrabold text-vexel-orange" dir="ltr">32</span>
-                            <span class="text-sm font-extrabold text-vexel-cream">ريال سعودي</span>
-                        </div>
-                    </div>
-
-                    <p class="text-sm sm:text-base text-vexel-creamDim leading-relaxed">
-                        سواء كنت تريد <strong class="text-vexel-cream">موقعاً إلكترونياً، متجراً متكاملاً، تطبيقاً، أو سكريبتاً مخصصاً</strong>، ننفذه لك بفخامة عالية وتفاصيل دقيقة تناسب رؤيتك بالكامل.
-                    </p>
-
-                    <!-- شبكة المزايا الأساسية للباقة -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="p-4 rounded-2xl bg-vexel-void/80 border border-vexel-violet/70 flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-vexel-orange/15 text-vexel-orange flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-cubes text-base"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-vexel-cream text-sm">تصميم فائق يصل إلى 3D</h3>
-                                <p class="text-xs text-vexel-creamDim mt-1 leading-relaxed">تصميم احترافي متقن يصل إلى عناصر 3D وتفاصيل بصرية متقدمة وغيرها.</p>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-vexel-void/80 border border-vexel-violet/70 flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-vexel-orange/15 text-vexel-orange flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-shield-halved text-base"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-vexel-cream text-sm">جودة عالية وأمان عالي</h3>
-                                <p class="text-xs text-vexel-creamDim mt-1 leading-relaxed">كود نظيف وأداء سريع وحماية قوية لضمان استقرار مشروعك وأمانه.</p>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-vexel-void/80 border border-vexel-violet/70 flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-vexel-orange/15 text-vexel-orange flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-clock text-base"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-vexel-cream text-sm">استضافة 24 ساعة</h3>
-                                <p class="text-xs text-vexel-creamDim mt-1 leading-relaxed">تشغيل واستضافة متواصلة على مدار 24 ساعة لبقاء مشروعك حياً وجاهزاً.</p>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-vexel-void/80 border border-vexel-violet/70 flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-vexel-orange/15 text-vexel-orange flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-database text-base"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-vexel-cream text-sm">قاعدة بيانات تصل إلى 5 جيجابايت</h3>
-                                <p class="text-xs text-vexel-creamDim mt-1 leading-relaxed">سعة قاعدة بيانات تصل حتى 5GB لتخزين بيانات مشروعك بكفاءة.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- تنويه سريع بالضمان والتعديلات -->
-                    <div class="p-4 rounded-2xl bg-vexel-surface/70 border border-vexel-border/80 text-xs text-vexel-creamDim flex flex-wrap items-center justify-between gap-3">
-                        <span><i class="fa-solid fa-rotate-left text-vexel-orange ml-1"></i> ضمان استرجاع خلال <strong class="text-vexel-cream">3 أيام</strong></span>
-                        <span><i class="fa-solid fa-sliders text-vexel-orange ml-1"></i> تعديلات مفتوحة لمدة <strong class="text-vexel-cream">أسبوع كامل</strong></span>
-                    </div>
-                </div>
-
-                <!-- مُولّد نص التذكرة وزر فتح التذكرة في الديسكورد -->
-                <div class="lg:col-span-6">
-                    <div class="rounded-3xl bg-vexel-void/90 border border-vexel-border p-6 sm:p-7 space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <h3 class="text-lg font-extrabold text-vexel-cream">تجهيز طلب التذكرة (Ticket)</h3>
-                                <p class="text-xs text-vexel-creamDim mt-0.5">اكتب تفاصيل فكرتك ليتم تجهيز نص جاهز للنسخ ولصقه داخل تذكرة الديسكورد.</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-vexel-orange/15 text-vexel-orange font-brand text-xs font-extrabold" dir="ltr">32 SAR</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div>
-                                <label for="projectType" class="block text-xs font-bold text-vexel-creamDim mb-1.5">نوع الفكرة</label>
-                                <select id="projectType" onchange="updateTicketGenerator()" class="w-full px-3.5 py-2.5 rounded-xl bg-vexel-surface border border-vexel-violet text-vexel-cream text-sm focus:outline-none focus:border-vexel-orange">
-                                    <option value="موقع إلكتروني">موقع إلكتروني</option>
-                                    <option value="متجر إلكتروني">متجر إلكتروني</option>
-                                    <option value="تطبيق">تطبيق</option>
-                                    <option value="سكريبت">سكريبت</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="designStyle" class="block text-xs font-bold text-vexel-creamDim mb-1.5">طابع التصميم</label>
-                                <select id="designStyle" onchange="updateTicketGenerator()" class="w-full px-3.5 py-2.5 rounded-xl bg-vexel-surface border border-vexel-violet text-vexel-cream text-sm focus:outline-none focus:border-vexel-orange">
-                                    <option value="تصميم فائق يصل إلى 3D وتفاصيل متكاملة">تصميم فائق يصل إلى 3D وتفاصيل متكاملة</option>
-                                    <option value="تصميم عصري جبار بواجهة تفاعلية">تصميم عصري جبار بواجهة تفاعلية</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="projectDetails" class="block text-xs font-bold text-vexel-creamDim mb-1.5">التفاصيل المطلوبة في فكرتك</label>
-                            <textarea id="projectDetails" rows="3" oninput="updateTicketGenerator()" placeholder="اكتب فكرتك، الأقسام أو الصفحات، الألوان، والمزايا التي تريدها..." class="w-full px-3.5 py-2.5 rounded-xl bg-vexel-surface border border-vexel-violet text-vexel-cream text-sm focus:outline-none focus:border-vexel-orange"></textarea>
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-xs font-bold text-vexel-creamDim">معاينة نص التذكرة الجاهز</span>
-                                <button type="button" onclick="copyTicketText()" class="text-xs font-extrabold text-vexel-orange hover:text-vexel-orangeHover flex items-center gap-1.5">
-                                    <i class="fa-regular fa-copy"></i>
-                                    <span>نسخ النص</span>
-                                </button>
-                            </div>
-                            <pre id="ticketBoxPreview" class="p-3.5 rounded-xl bg-vexel-plum border border-vexel-violet/80 text-xs text-vexel-cream whitespace-pre-wrap leading-relaxed font-sans"></pre>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <button type="button" onclick="copyTicketText()" class="w-full py-3.5 px-4 rounded-xl bg-vexel-surface hover:bg-vexel-violet text-vexel-cream border border-vexel-border font-bold text-sm transition-all flex items-center justify-center gap-2 active:scale-95">
-                                <i class="fa-regular fa-copy text-vexel-orange"></i>
-                                <span>نسخ نص التذكرة</span>
-                            </button>
-                            <a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-vexel-orange hover:bg-vexel-orangeHover text-vexel-void font-extrabold text-sm transition-all shadow-lg shadow-vexel-orange/25 flex items-center justify-center gap-2 active:scale-95">
-                                <i class="fa-solid fa-ticket text-base"></i>
-                                <span>فتح تذكرة في الديسكورد</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. قسم التقنيات وآلية العمل ==================== -->
-    <section id="tech" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-vexel-violet/50">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-vexel-orange font-mono text-sm font-extrabold tracking-wider" dir="ltr">// TECH STACK & WORKFLOW</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-vexel-cream mt-2">التقنيات وآلية العمل</h2>
-            <p class="text-vexel-creamDim mt-3 text-base">
-                نعتمد على تقنيات حديثة وخطوات عمل واضحة لضمان إخراج مشروعك بأعلى جودة وأداء وثبات.
-            </p>
+        <!-- Card 1: Fortnite -->
+        <div class="emblem-card" data-node="1" title="Fortnite">
+          <svg viewBox="0 0 100 100" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="fnClip">
+                <path d="M33 23H71L66 36H47V46H63L58 59H47V78L33 83V23Z" />
+              </clipPath>
+            </defs>
+            <polygon points="50,8 86,24 81,64 50,92 19,64 14,24" fill="#1E1525" stroke="#4E3570" stroke-width="2" />
+            <g class="fortnite-shield">
+              <path d="M33 23H71L66 36H47V46H63L58 59H47V78L33 83V23Z" fill="#B5582B" transform="translate(3.5,3.5)" />
+              <path d="M33 23H71L66 36H47V46H63L58 59H47V78L33 83V23Z" fill="#E07A47" transform="translate(1.8,1.8)" />
+              <path d="M33 23H71L66 36H47V46H63L58 59H47V78L33 83V23Z" fill="#F3EAD3" stroke="#120B17" stroke-width="1.6" />
+              <g clip-path="url(#fnClip)">
+                <rect x="25" y="18" width="14" height="72" fill="#FFFFFF" opacity="0.65" class="fortnite-glint" />
+              </g>
+            </g>
+          </svg>
         </div>
 
-        <!-- التقنيات المعتمدة -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            <div class="vexel-card rounded-2xl p-6">
-                <div class="w-12 h-12 rounded-xl bg-vexel-violet flex items-center justify-center text-vexel-orange text-xl mb-4">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <h3 class="text-lg font-extrabold text-vexel-cream mb-2">واجهات وتفاعل حديث</h3>
-                <p class="text-sm text-vexel-creamDim leading-relaxed">
-                    بناء واجهات متجاوبة وسريعة بأحدث تقنيات الويب وتصميمات عصرية تمنح المستخدم تجربة سلسة على كل الشاشات.
-                </p>
-            </div>
-
-            <div class="vexel-card rounded-2xl p-6">
-                <div class="w-12 h-12 rounded-xl bg-vexel-violet flex items-center justify-center text-vexel-orange text-xl mb-4">
-                    <i class="fa-solid fa-cube"></i>
-                </div>
-                <h3 class="text-lg font-extrabold text-vexel-cream mb-2">حركات وعناصر 3D</h3>
-                <p class="text-sm text-vexel-creamDim leading-relaxed">
-                    دمج مؤثرات بصرية وتفاعلات ثلاثية الأبعاد وحركات مدروسة تمنح مشروعك حضوراً مميزاً وفخامة لافتة.
-                </p>
-            </div>
-
-            <div class="vexel-card rounded-2xl p-6">
-                <div class="w-12 h-12 rounded-xl bg-vexel-violet flex items-center justify-center text-vexel-orange text-xl mb-4">
-                    <i class="fa-solid fa-server"></i>
-                </div>
-                <h3 class="text-lg font-extrabold text-vexel-cream mb-2">أنظمة وقاعدة بيانات 5GB</h3>
-                <p class="text-sm text-vexel-creamDim leading-relaxed">
-                    تطوير منطق برمجي وسكريبتات منظمة مع قاعدة بيانات بسعة تصل إلى 5 جيجابايت لضمان سرعة الاستجابة وتكامل البيانات.
-                </p>
-            </div>
-
-            <div class="vexel-card rounded-2xl p-6">
-                <div class="w-12 h-12 rounded-xl bg-vexel-violet flex items-center justify-center text-vexel-orange text-xl mb-4">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3 class="text-lg font-extrabold text-vexel-cream mb-2">أمان واستضافة 24 ساعة</h3>
-                <p class="text-sm text-vexel-creamDim leading-relaxed">
-                    تطبيق معايير الحماية والتحقق من المدخلات مع تشغيل واستضافة مستمرة على مدار 24 ساعة بأعلى درجات الاستقرار.
-                </p>
-            </div>
+        <!-- Card 2: Minecraft -->
+        <div class="emblem-card" data-node="2" title="Minecraft">
+          <svg viewBox="0 0 100 100" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="mc-orbit">
+              <rect x="82" y="16" width="8" height="8" rx="1.5" fill="#E07A47" />
+              <rect x="10" y="76" width="7" height="7" rx="1.5" fill="#F3EAD3" opacity="0.88" />
+            </g>
+            <g class="mc-cube">
+              <polygon points="50,15 83,33 50,51 17,33" fill="#F3EAD3" stroke="#120B17" stroke-width="2.2" />
+              <polygon points="17,33 50,51 50,86 17,68" fill="#3A2652" stroke="#120B17" stroke-width="2.2" />
+              <polygon points="17,33 50,51 50,60 41,55 41,61 32,56 32,50 23,45 23,51 17,47" fill="#E07A47" />
+              <polygon points="83,33 50,51 50,86 83,68" fill="#1E1525" stroke="#120B17" stroke-width="2.2" />
+              <polygon points="83,33 50,51 50,60 59,55 59,50 68,45 68,51 77,46 77,41 83,37" fill="#B5582B" />
+            </g>
+          </svg>
         </div>
 
-        <!-- آلية العمل المنظمة -->
-        <div class="rounded-3xl bg-vexel-plum/90 border border-vexel-violet p-7 sm:p-10">
-            <h3 class="text-xl sm:text-2xl font-extrabold text-vexel-cream mb-8 text-center">كيف يتم تنفيذ طلبك خطوة بخطوة؟</h3>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div class="relative p-5 rounded-2xl bg-vexel-surface/80 border border-vexel-border">
-                    <span class="font-brand text-3xl font-extrabold text-vexel-orange/40 block mb-2" dir="ltr">01</span>
-                    <h4 class="font-bold text-vexel-cream text-base mb-1.5">فتح تذكرة في الديسكورد</h4>
-                    <p class="text-xs sm:text-sm text-vexel-creamDim leading-relaxed">ادخل سيرفر الديسكورد وافتح تذكرة جديدة وأرسل تفاصيل فكرتك المطلوبة.</p>
-                </div>
-
-                <div class="relative p-5 rounded-2xl bg-vexel-surface/80 border border-vexel-border">
-                    <span class="font-brand text-3xl font-extrabold text-vexel-orange/40 block mb-2" dir="ltr">02</span>
-                    <h4 class="font-bold text-vexel-cream text-base mb-1.5">تثبيت التفاصيل والبدء</h4>
-                    <p class="text-xs sm:text-sm text-vexel-creamDim leading-relaxed">نراجع متطلباتك (موقع، متجر، تطبيق، أو سكريبت) ونبدأ التطوير بجودة عالية.</p>
-                </div>
-
-                <div class="relative p-5 rounded-2xl bg-vexel-surface/80 border border-vexel-border">
-                    <span class="font-brand text-3xl font-extrabold text-vexel-orange/40 block mb-2" dir="ltr">03</span>
-                    <h4 class="font-bold text-vexel-cream text-base mb-1.5">التسليم والتعديل أسبوعاً</h4>
-                    <p class="text-xs sm:text-sm text-vexel-creamDim leading-relaxed">نسلمك العمل ويكون باب التعديل مفتوحاً لمدة أسبوع كامل حتى الوصول للنتيجة المطلوبة.</p>
-                </div>
-
-                <div class="relative p-5 rounded-2xl bg-vexel-surface/80 border border-vexel-border">
-                    <span class="font-brand text-3xl font-extrabold text-vexel-orange/40 block mb-2" dir="ltr">04</span>
-                    <h4 class="font-bold text-vexel-cream text-base mb-1.5">التشغيل والاعتماد النهائي</h4>
-                    <p class="text-xs sm:text-sm text-vexel-creamDim leading-relaxed">يُعتمد المشروع بعد فترة التعديل مع استضافة 24 ساعة وضمان استرجاع خلال 3 أيام.</p>
-                </div>
-            </div>
+        <!-- Card 3: Roblox -->
+        <div class="emblem-card" data-node="3" title="Roblox">
+          <svg viewBox="0 0 100 100" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="rbx-frame">
+              <rect x="30" y="30" width="48" height="48" rx="4" fill="#1E1525" stroke="#120B17" stroke-width="2" />
+              <rect x="26" y="26" width="48" height="48" rx="4" fill="#3A2652" stroke="#120B17" stroke-width="2" />
+              <rect x="21" y="21" width="48" height="48" rx="4" fill="#E07A47" stroke="#120B17" stroke-width="2" />
+              <polygon points="21,25 25,21 69,21 69,28 28,28 28,69 21,69" fill="#F3EAD3" />
+              <rect x="37" y="37" width="16" height="16" rx="2.5" fill="#120B17" stroke="#F3EAD3" stroke-width="2" class="rbx-core" />
+            </g>
+          </svg>
         </div>
-    </section>
+      </div>
 
-    <!-- ==================== 5. قسم سيرفر الديسكورد الرسمي ==================== -->
-    <section id="discord" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="vexel-card rounded-[2rem] p-8 sm:p-11 border border-vexel-orange/40 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div class="space-y-4 text-center lg:text-right max-w-2xl">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-vexel-surface border border-vexel-violet text-vexel-orange text-xs font-extrabold">
-                    <i class="fa-brands fa-discord text-sm"></i>
-                    <span>سيرفر Vexel الرسمي لفتح التذاكر</span>
-                </div>
-                <h2 class="text-2xl sm:text-4xl font-black text-vexel-cream">
-                    اطلب مشروعك عبر تذكرة في سيرفر <span class="font-brand text-vexel-orange" dir="ltr">Vexel</span>
-                </h2>
-                <p class="text-sm sm:text-base text-vexel-creamDim leading-relaxed">
-                    كل الطلبات والاستفسارات تتم مباشرة عبر فتح تذكرة (Ticket) داخل سيرفر الديسكورد الرسمي. ادخل السيرفر، افتح تذكرة، وأرسل فكرتك ليتم تنفيذها ضمن الباقة الموحدة بسعر 32 ريال.
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-right text-xs">
-                    <div class="p-3 rounded-xl bg-vexel-void/80 border border-vexel-violet/60">
-                        <span class="font-extrabold text-vexel-orange block mb-0.5">1. انضم للسيرفر</span>
-                        <span class="text-vexel-creamDim">عبر الرابط الرسمي للديسكورد.</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-vexel-void/80 border border-vexel-violet/60">
-                        <span class="font-extrabold text-vexel-orange block mb-0.5">2. افتح تذكرة طلب</span>
-                        <span class="text-vexel-creamDim">اختر قسم التذاكر لبدء طلبك.</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-vexel-void/80 border border-vexel-violet/60">
-                        <span class="font-extrabold text-vexel-orange block mb-0.5">3. أرسل تفاصيل فكرتك</span>
-                        <span class="text-vexel-creamDim">والصق النص الجاهز من الأعلى.</span>
-                    </div>
-                </div>
-            </div>
+      <!-- Center Status -->
+      <h1 class="status-title">تحت الصيانة</h1>
+    </main>
 
-            <div class="flex flex-col items-center gap-2.5 shrink-0 w-full sm:w-auto">
-                <a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-vexel-orange hover:bg-vexel-orangeHover text-vexel-void font-extrabold text-base transition-all shadow-lg shadow-vexel-orange/25 flex items-center justify-center gap-3 active:scale-95">
-                    <i class="fa-brands fa-discord text-xl"></i>
-                    <span>دخول سيرفر الديسكورد</span>
-                </a>
-                <span class="text-xs text-vexel-creamDim font-mono" dir="ltr">https://discord.gg/wnPWaVe69</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. التذييل والسياسات والضمانات ==================== -->
-    <footer class="bg-vexel-plum border-t border-vexel-violet pt-16 pb-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-vexel-violet/70">
-                <!-- تعريف العلامة في التذييل -->
-                <div class="md:col-span-5 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <span class="font-brand text-2xl font-extrabold vexel-wordmark" dir="ltr">Vexel</span>
-                        <span class="text-xs px-2.5 py-1 rounded-full bg-vexel-surface border border-vexel-border text-vexel-orange font-bold">32 ريال • أي فكرة</span>
-                    </div>
-                    <p class="text-sm text-vexel-creamDim leading-relaxed max-w-md">
-                        منصة متخصصة في تصميم وبرمجة المواقع والمتاجر والتطبيقات والسكريبتات بتفاصيل فائقة وجودة عالية وأمان موثوق، مع استقبال الطلبات عبر تذاكر الديسكورد.
-                    </p>
-                </div>
-
-                <!-- روابط سريعة -->
-                <div class="md:col-span-3 space-y-3">
-                    <h4 class="font-extrabold text-vexel-cream text-sm">روابط سريعة</h4>
-                    <ul class="space-y-2.5 text-sm text-vexel-creamDim">
-                        <li><a href="#hero" class="hover:text-vexel-orange transition-colors">الرئيسية والشعار</a></li>
-                        <li><a href="#package" class="hover:text-vexel-orange transition-colors">الباقة الشاملة (32 ريال)</a></li>
-                        <li><a href="#tech" class="hover:text-vexel-orange transition-colors">التقنيات وآلية العمل</a></li>
-                        <li><a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="hover:text-vexel-orange transition-colors">سيرفر الديسكورد</a></li>
-                    </ul>
-                </div>
-
-                <!-- الضمانات والسياسات (تفتح نوافذ منبثقة) -->
-                <div class="md:col-span-4 space-y-3">
-                    <h4 class="font-extrabold text-vexel-cream text-sm">الضمانات والسياسات</h4>
-                    <ul class="space-y-2.5 text-sm text-vexel-creamDim">
-                        <li>
-                            <button type="button" onclick="openPolicyModal('refund')" class="hover:text-vexel-orange transition-colors flex items-center gap-2 text-right">
-                                <i class="fa-solid fa-rotate-left text-vexel-orange text-xs"></i>
-                                <span>ضمان الاسترجاع (خلال 3 أيام)</span>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" onclick="openPolicyModal('revisions')" class="hover:text-vexel-orange transition-colors flex items-center gap-2 text-right">
-                                <i class="fa-solid fa-calendar-week text-vexel-orange text-xs"></i>
-                                <span>سياسة التعديلات (أسبوع كامل ثم يُغلق)</span>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" onclick="openPolicyModal('service')" class="hover:text-vexel-orange transition-colors flex items-center gap-2 text-right">
-                                <i class="fa-solid fa-gauge-high text-vexel-orange text-xs"></i>
-                                <span>سياسة الأداء والخدمة</span>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-vexel-orange transition-colors flex items-center gap-2 text-right">
-                                <i class="fa-solid fa-user-shield text-vexel-orange text-xs"></i>
-                                <span>سياسة الخصوصية</span>
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-vexel-creamDim">
-                <p>جميع الحقوق محفوظة © <span id="currentYear"></span> <span class="font-brand font-bold text-vexel-cream" dir="ltr">Vexel</span>.</p>
-                <p>الطلبات والتذاكر عبر سيرفر الديسكورد الرسمي: <a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="text-vexel-orange hover:underline font-mono" dir="ltr">discord.gg/wnPWaVe69</a></p>
-            </div>
-        </div>
+    <!-- Footer -->
+    <footer class="footer-bar">
+      <span>© 2026 Vexel</span>
+      <a
+        class="discord-btn"
+        href="https://discord.gg/wnPWaVe69"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Discord"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+        </svg>
+      </a>
     </footer>
+  </div>
 
-    <!-- ==================== نافذة منبثقة لعرض الضمانات والسياسات ==================== -->
-    <div id="policyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="vexel-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative space-y-5 border border-vexel-border">
-            <div class="flex items-start justify-between gap-4 border-b border-vexel-violet/70 pb-4">
-                <div class="flex items-center gap-3">
-                    <div id="policyIconBox" class="w-11 h-11 rounded-2xl bg-vexel-orange/15 text-vexel-orange flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <div>
-                        <span class="text-[11px] font-bold text-vexel-orange uppercase tracking-wider">Vexel Policies & Guarantees</span>
-                        <h3 id="policyModalTitle" class="text-xl font-extrabold text-vexel-cream mt-0.5">عنوان السياسة</h3>
-                    </div>
-                </div>
-                <button type="button" onclick="closePolicyModal()" aria-label="إغلاق النافذة" class="w-9 h-9 rounded-xl bg-vexel-surface hover:bg-vexel-violet text-vexel-creamDim hover:text-vexel-cream flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
+  <script>
+    /* =======================================================================
+       Sequential Conduit Fill Cycle (0 -> 1 -> 2 -> 3 -> 0)
+       ======================================================================= */
+    (function () {
+      const nodes = Array.from(document.querySelectorAll('.emblem-card[data-node]'));
+      const pipes = [0, 1, 2, 3].map((i) => document.getElementById('pipe-' + i));
+      if (nodes.length !== 4 || pipes.some((p) => !p)) return;
 
-            <div id="policyModalBody" class="space-y-3 text-sm text-vexel-creamDim leading-relaxed"></div>
+      // Calibrate dasharray to exact SVG path length for crisp fills
+      pipes.forEach((pipe) => {
+        const len = Math.ceil(pipe.getTotalLength() || 120);
+        pipe.style.strokeDasharray = String(len);
+        pipe.style.strokeDashoffset = String(len);
+      });
 
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-vexel-violet/50">
-                <a href="https://discord.gg/wnPWaVe69" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-vexel-orange hover:underline flex items-center gap-1.5">
-                    <i class="fa-brands fa-discord"></i>
-                    <span>للاستفسار أو فتح تذكرة في الديسكورد</span>
-                </a>
-                <button type="button" onclick="closePolicyModal()" class="px-5 py-2.5 rounded-xl bg-vexel-orange hover:bg-vexel-orangeHover text-vexel-void font-extrabold text-xs transition-all">
-                    فهمت وأغلق
-                </button>
-            </div>
-        </div>
-    </div>
+      const order = [0, 1, 2, 3]; // Discord Bot -> Fortnite -> Roblox -> Minecraft
+      let step = 0;
 
-    <!-- ==================== رسالة تنبيه (Toast) بدون alert() ==================== -->
-    <div id="vexelToast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-2xl bg-vexel-surface border border-vexel-orange/70 p-4 shadow-2xl">
-        <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-xl bg-vexel-orange/20 text-vexel-orange flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid fa-circle-check text-sm"></i>
-            </div>
-            <div class="text-xs space-y-0.5">
-                <p id="toastTitle" class="font-extrabold text-vexel-cream text-sm">تم بنجاح</p>
-                <p id="toastDesc" class="text-vexel-creamDim leading-relaxed"></p>
-            </div>
-        </div>
-    </div>
+      function setCharged(nodeIndex) {
+        nodes.forEach((el, idx) => el.classList.toggle('charged', idx === nodeIndex));
+      }
 
-    <!-- ==================== الجافاسكريبت التفاعلي ==================== -->
-    <script>
-        // تحديث سنة التذييل تلقائياً
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+      function runCycle() {
+        const fromNode = order[step % 4];
+        const toNode = order[(step + 1) % 4];
+        const pipe = pipes[step % 4];
 
-        // قائمة الجوال المنسدلة
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+        setCharged(fromNode);
 
-        // تفاعل الشعار الرئيسي مع حركة الماوس والنقر
-        const heroLogoStage = document.getElementById('heroLogoStage');
-        const heroLogoTilt = document.getElementById('heroLogoTilt');
-        const codeSlashMain = document.getElementById('codeSlashMain');
-        const codeSlashDepth = document.getElementById('codeSlashDepth');
+        // Drain previous/reset before filling current conduit
+        pipe.classList.remove('drained');
+        void pipe.getBoundingClientRect();
+        pipe.classList.add('filling');
 
-        let slashBoosted = false;
+        setTimeout(() => {
+          setCharged(toNode);
+        }, 560);
 
-        heroLogoStage.addEventListener('mousemove', (e) => {
-            const rect = heroLogoStage.getBoundingClientRect();
-            const relX = (e.clientX - rect.left) / rect.width - 0.5;
-            const relY = (e.clientY - rect.top) / rect.height - 0.5;
-            const rotateY = (relX * 18).toFixed(2);
-            const rotateX = (-relY * 18).toFixed(2);
-            heroLogoTilt.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-        });
+        setTimeout(() => {
+          pipe.classList.remove('filling');
+          pipe.classList.add('drained');
+          step = (step + 1) % 4;
+          runCycle();
+        }, 1250);
+      }
 
-        heroLogoStage.addEventListener('mouseleave', () => {
-            heroLogoTilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
-        });
+      setCharged(0);
+      setTimeout(runCycle, 450);
+    })();
 
-        heroLogoTilt.addEventListener('click', () => {
-            slashBoosted = !slashBoosted;
-            if (slashBoosted) {
-                codeSlashMain.setAttribute('stroke', '#F3E8D8');
-                codeSlashDepth.setAttribute('stroke', '#E87A3E');
-                showToast('وضع الشعار التفاعلي', 'تم إبراز عمق رمز البرمجة في شعار Vexel.');
-            } else {
-                codeSlashMain.setAttribute('stroke', '#E87A3E');
-                codeSlashDepth.setAttribute('stroke', '#9E471B');
+    /* =======================================================================
+       Lightweight Starfield
+       ======================================================================= */
+    (function () {
+      try {
+        const canvas = document.getElementById('starfield');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, stars = [];
+
+        function resize() {
+          w = canvas.width = window.innerWidth || 360;
+          h = canvas.height = window.innerHeight || 640;
+          const count = Math.min(60, Math.floor((w * h) / 17000));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.25 + 0.35,
+            a: Math.random() * 0.65 + 0.15,
+            d: (Math.random() * 0.014 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+            c: Math.random() > 0.72 ? '#E07A47' : '#F3EAD3',
+          }));
+        }
+
+        function draw() {
+          try {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < stars.length; i++) {
+              const s = stars[i];
+              s.a += s.d;
+              if (s.a >= 0.85 || s.a <= 0.12) s.d *= -1;
+              ctx.globalAlpha = Math.max(0.05, Math.min(1, s.a));
+              ctx.fillStyle = s.c;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fill();
             }
-        });
-
-        // عرض رسائل التنبيه المخصصة
-        let toastTimeout;
-        function showToast(title, desc) {
-            const toast = document.getElementById('vexelToast');
-            document.getElementById('toastTitle').textContent = title;
-            document.getElementById('toastDesc').textContent = desc;
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3800);
+          } catch (_) {}
+          requestAnimationFrame(draw);
         }
 
-        // مُولّد نص التذكرة للديسكورد ونسخه
-        function buildTicketMessage() {
-            const type = document.getElementById('projectType').value;
-            const style = document.getElementById('designStyle').value;
-            const customDetails = document.getElementById('projectDetails').value.trim();
-            const detailsText = customDetails || 'أرغب في تنفيذ فكرتي بكامل التفاصيل المطلوبة.';
-
-            return [
-                'طلب جديد من متجر Vexel',
-                `• النوع: ${type}`,
-                `• السعر الثابت: 32 ريال`,
-                `• التصميم: ${style}`,
-                `• المواصفات: جودة وأمان عالي + استضافة 24 ساعة + قاعدة بيانات حتى 5GB`,
-                `• التفاصيل: ${detailsText}`
-            ].join('\n');
-        }
-
-        function updateTicketGenerator() {
-            document.getElementById('ticketBoxPreview').textContent = buildTicketMessage();
-        }
-
-        function copyTicketText() {
-            const text = buildTicketMessage();
-            const helper = document.createElement('textarea');
-            helper.value = text;
-            helper.setAttribute('readonly', '');
-            helper.style.position = 'fixed';
-            helper.style.opacity = '0';
-            document.body.appendChild(helper);
-            helper.select();
-            try {
-                document.execCommand('copy');
-                showToast('تم نسخ نص التذكرة', 'افتح تذكرة في سيرفر الديسكورد والصق النص لبدء طلبك.');
-            } catch (err) {
-                showToast('تعذر النسخ التلقائي', 'يمكنك تحديد النص من صندوق المعاينة ونسخه مباشرة.');
-            }
-            document.body.removeChild(helper);
-        }
-
-        updateTicketGenerator();
-
-        // بيانات الضمانات والسياسات في النوافذ المنبثقة
-        const policiesData = {
-            refund: {
-                title: 'ضمان الاسترجاع (3 أيام)',
-                icon: 'fa-rotate-left',
-                paragraphs: [
-                    'نمنحك في <strong class="text-vexel-cream">Vexel</strong> ضمان استرجاع المبلغ خلال <strong class="text-vexel-orange">3 أيام</strong> من استلام العمل في حال لم يعجبك ولم نتمكن من تلبيته بالشكل الذي يرضيك.',
-                    'يتم تقديم طلب الاسترجاع بوضوح داخل تذكرتك في سيرفر الديسكورد خلال مدة الـ 3 أيام المحددة.'
-                ]
-            },
-            revisions: {
-                title: 'سياسة التعديلات (أسبوع كامل ثم يُغلق)',
-                icon: 'fa-calendar-week',
-                paragraphs: [
-                    'بعد تسليم العمل، يكون باب التعديل مفتوحاً لك لمدة <strong class="text-vexel-orange">أسبوع كامل (7 أيام)</strong>؛ فإذا لم يعجبك التصميم أو تحتاج تعديلاً نعدّله لك مرة بعد أخرى دون إشكال خلال هذا الأسبوع.',
-                    'وبمجرد <strong class="text-vexel-cream">انتهاء الأسبوع يُغلق التعديل نهائياً</strong> بعد أن نكون قد قدمنا لك أقصى ما نستطيع من تعديلات ضمن المدة المحددة.'
-                ]
-            },
-            service: {
-                title: 'سياسة الأداء والخدمة',
-                icon: 'fa-gauge-high',
-                paragraphs: [
-                    'نلتزم في <strong class="text-vexel-cream">Vexel</strong> بتنفيذ المواقع والسكريبتات والتطبيقات والمتاجر بأعلى جودة وأداء واستقرار، مع اهتمام فائق بالتفاصيل والتصميم الذي يصل إلى 3D وغيرها.',
-                    'تشمل الباقة الموحدة بسعر 32 ريال مستوى أمان عالياً، واستضافة 24 ساعة، وقاعدة بيانات تصل حتى 5 جيجابايت وفق نطاق المشروع.'
-                ]
-            },
-            privacy: {
-                title: 'سياسة الخصوصية',
-                icon: 'fa-user-shield',
-                paragraphs: [
-                    'نحترم خصوصية أفكارك ومشاريعك بالكامل؛ حيث تُستخدم تفاصيل طلبك ومعلوماتك داخل التذكرة لغرض تنفيذ المشروع والتواصل بشأنه فقط.',
-                    'لا نقوم بمشاركة فكرة مشروعك أو بياناته مع أطراف خارجية غير معنية بتنفيذ طلبك.'
-                ]
-            }
-        };
-
-        const policyModal = document.getElementById('policyModal');
-        function openPolicyModal(key) {
-            const item = policiesData[key];
-            if (!item) return;
-
-            document.getElementById('policyModalTitle').textContent = item.title;
-            document.getElementById('policyIconBox').innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
-            document.getElementById('policyModalBody').innerHTML = item.paragraphs
-                .map(p => `<p>${p}</p>`)
-                .join('');
-
-            policyModal.classList.remove('hidden');
-            policyModal.classList.add('flex');
-        }
-
-        function closePolicyModal() {
-            policyModal.classList.add('hidden');
-            policyModal.classList.remove('flex');
-        }
-
-        policyModal.addEventListener('click', (e) => {
-            if (e.target === policyModal) {
-                closePolicyModal();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !policyModal.classList.contains('hidden')) {
-                closePolicyModal();
-            }
-        });
-    </script>
+        resize();
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(draw);
+      } catch (_) {}
+    })();
+  </script>
 </body>
 </html>
